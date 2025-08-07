@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shelio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="icon" href="shelio.jpg" type="image/png">
+  <style>
+    /* Seu estilo conforme enviado anteriormente */
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(135deg, #a3cef1 0%, #5390d9 100%);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 6px 36px #1597e080;
+      padding: 36px 30px 28px 30px;
+      width: 350px;
+      max-width: 95vw;
+    }
+    .container h2 {
+      text-align: center;
+      color: #1976d2;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: flex;
+      margin-bottom: 28px;
+      justify-content: center;
+      gap: 20px
+    }
+    .tab-btn {
+      flex: 1;
+      font-weight: 600;
+      padding: 11px 0;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #5390d9;
+      transition: border 0.2s, color 0.15s;
+      cursor: pointer;
+      font-size: 17px;
+      outline: none;
+    }
+    .tab-btn.active,
+    .tab-btn:hover {
+      border-bottom: 3px solid #5390d9;
+      color: #1976d2;
+      background: #dbeafe;
+    }
+    form label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+      margin-top: 6px;
+      color: #1976d2;
+    }
+    .input-group {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .input-group i {
+      position: absolute;
+      left: 10px; top: 12px;
+      color: #59aacc;
+      font-size: 15px;
+    }
+    input {
+      width: 87%; padding: 11px 13px 11px 35px;
+      border-radius: 9px;
+      border: 1.5px solid #d1e3fa;
+      outline: none;
+      font-size: 16px;
+      background: #f3f8fe;
+      margin-bottom: 0;
+      transition: border 0.15s;
+    }
+    input:focus {
+      border-color: #5390d9;
+      background: #e9f3fd;
+    }
+    button, .btn {
+      width: 100%;
+      padding: 12px 0;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      background: linear-gradient(90deg, #5390d9 70%, #1875d1 100%);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background 0.15s;
+      box-shadow: 0 2px 12px #79acd089;
+    }
+    button:hover, .btn:hover {
+      background: linear-gradient(90deg, #1976d2 70%, #5390d9 100%);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #5390d9;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 0;
+      margin-bottom: 0;
+      font-size: 15px;
+      width: auto;
+      float: right;
+      text-decoration: none;
+      width: 50%;
+    }
+    .link-btn:hover { color: #1976d2; }
+    hr { border: none; border-top: 1px solid #eaeaea; margin: 30px 0; }
+    @media (max-width: 430px) {
+      .container { padding: 18px 4vw; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2><i class="fa-solid fa-comments" style="color:#167be9"></i> Shelio</h2>
+  <div class="tabs">
+    <button class="tab-btn" id="tab-login" onclick="switchTab('login')">
+      <i class="fa-solid fa-right-to-bracket"></i> Login
+    </button>
+    <button class="tab-btn" id="tab-cadastro" onclick="switchTab('cadastro')">
+      <i class="fa-solid fa-user-plus"></i> Cadastrar
+    </button>
+  </div>
+  <section id="section-login">
+    <form onsubmit="loginUser(); return false;">
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="login-email" placeholder="E-mail" required />
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="login-senha" placeholder="Senha" required />
+      </div>
+      <button type="submit"><i class="fa-solid fa-arrow-right-to-bracket"></i> Entrar</button>
+      <button class="link-btn" type="button" onclick="forgotPassword()">
+        <i class="fa-brands fa-whatsapp"></i> Esqueceu a senha?
+      </button>
+    </form>
+  </section>
+
+  <section id="section-cadastro" style="display:none;">
+    <form onsubmit="registerUser(); return false;">
+      <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="reg-nome" placeholder="Nome completo" required />
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-calendar"></i>
+        <input type="date" id="reg-nascimento" required />
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-phone"></i>
+        <input type="number" id="reg-telefone" placeholder="Telefone (somente números)" required />
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="reg-email" placeholder="E-mail" required />
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="reg-senha" placeholder="Senha" required />
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="reg-confirma" placeholder="Confirmar senha" required />
+      </div>
+      <button type="submit"><i class="fa-solid fa-user-plus"></i> Registrar</button>
+    </form>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+  import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+  const firebaseConfig = {
+  apiKey: "AIzaSyDgpeLKm7GjQcQtTNkoqEypoXVLlHBVfY8",
+  authDomain: "batepapo-b471c.firebaseapp.com",
+  projectId: "batepapo-b471c",
+  storageBucket: "batepapo-b471c.firebasestorage.app",
+  messagingSenderId: "1051251929591",
+  appId: "1:1051251929591:web:e22c27e84a7118d6307ef2"
+};
+    
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  window.registerUser = async function() {
+    let nome = document.getElementById('reg-nome').value.trim();
+    let nascimento = document.getElementById('reg-nascimento').value.trim();
+    let telefone = document.getElementById('reg-telefone').value.trim();
+    let email = document.getElementById('reg-email').value.trim();
+    let senha = document.getElementById('reg-senha').value;
+    let senha2 = document.getElementById('reg-confirma').value;
+
+    if (!nome || !nascimento || !telefone || !email || !senha || !senha2) {
+      Swal.fire({ icon: 'warning', title: 'Ops...', text: 'Preencha todos os campos!' });
+      return;
+    }
+    if (senha !== senha2) {
+      Swal.fire({ icon: 'error', title: 'Erro', text: 'As senhas não coincidem!' });
+      return;
+    }
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, senha);
+      const userId = userCredential.user.uid;
+
+      // Salva os dados extras no Realtime Database
+      await set(ref(db, 'users/' + userId), {
+        displayName: nome,
+        nascimento: nascimento,
+        telefone: telefone,
+        email: email
+      });
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Sucesso!',
+        text: 'Cadastro realizado com sucesso! Faça login.'
+      });
+      switchTab('login');
+    } catch (error) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Erro',
+        text: error.message
+      });
+    }
+  };
+
+  window.loginUser = async function() {
+    let email = document.getElementById('login-email').value.trim();
+    let senha = document.getElementById('login-senha').value;
+    try {
+      await signInWithEmailAndPassword(auth, email, senha);
+      Swal.fire({
+        icon: 'success',
+        title: 'Bem-vindo!',
+        text: 'Login realizado com sucesso!'
+      }).then(() => {
+        // Redireciona para a tela de amigos
+        window.location.href = 'shelio.html';
+      });
+    } catch (error) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Erro ao fazer login',
+        text: error.message
+      });
+    }
+  };
+
+  window.forgotPassword = function() {
+    const suporteNumero = '+244956915717';
+    const msg = "*Esqueci minha senha do BatePapo+*";
+    const url = `https://wa.me/${suporteNumero}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  };
+
+  window.switchTab = function(tab) {
+    document.getElementById('section-cadastro').style.display = tab === 'cadastro' ? 'block' : 'none';
+    document.getElementById('section-login').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('tab-cadastro').classList.toggle('active', tab === 'cadastro');
+    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  };
+  window.onload = () => switchTab('login');
+</script>
+</body>
+</html>
